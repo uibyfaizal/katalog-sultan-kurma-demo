@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+@theme {
+    --font-sans: "Poppins", sans-serif;
+
+    /* Colors */
+    --color-primary: #0D4E48;
+    --color-white: #fff;
+    --color-gold-primary: #DCA918;
+}
+
+:root {
+    --color-primary: #0D4E48;
+    --color-white: #fff;
+    --color-gold-primary: #DCA918;
+    --grey-color: rgb(211, 211, 211);
+}
+
+* {
+    font-family: 'Poppins', sans-serif;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: #0d4d47 url('../assets/images/background-website.png') right top / cover no-repeat;
+}
+
+.btn-primary {
+    padding: 0.8em 1.2em 0.8em 1em;
+    border: 100%;
+    border-radius: 100px;
+    background-color: var(--color-gold-primary);
+    color: var(--color-white);
+    transition: all ease-in-out .2s;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: rgba(22, 22, 22, 0.993) 0px 8px 24px;
+}
+
+.btn-primary:hover {
+    background-color: #c9a02ee8;
+    color: white;
+}
+
+.hero-section {
+    min-height: calc(100svh - 80px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero-section h1 {
+    font-size: 50px;
+    text-align: center;
+    font-family: 'Cinzel', serif;
+    font-weight: 700;
+    color: white !important;
+}
+
+.hero-section p {
+    color: var(--grey-color);
+}
+
+.hero-section span {
+    color: var(--color-gold-primary);
+}
+
+/* Produk Section */
+#produk-katalog {
+    min-height: calc(100svh - 80px);
+    padding-top: 1rem;
+}
+
+#produk-katalog h1 {
+    color: var(--color-white);
+    padding: 10px;
+    width: 30%;
+    border-radius: 100px;
+    margin-bottom: 1rem;
+    background-color: var(--color-gold-primary);
+    font-size: 32px;
+    box-shadow: rgba(22, 22, 22, 0.993) 0px 8px 24px;
+    font-weight: bold;
+}
+
+#produk-katalog .desc {
+    color: var(--grey-color);
+}
+
+@media (max-width: 1024px) {
+
+    .hero-section h1,
+    #produk-katalog h1 {
+        font-size: 24px;
+    }
+
+    .hero-section p,
+    #produk-katalog p {
+        font-size: 17px;
+    }
+}
+
+@media (max-width: 768px) {
+
+    #produk-katalog h1 {
+        font-size: 30px;
+        width: auto;
+    }
+}
+
+@media (max-width: 425px) {
+    #produk-katalog h1 {
+        font-size: 20px;
+        width: auto;
+    }
+
+    #produk-katalog p,
+    .hero-section p {
+        font-size: 15px;
+    }
+}

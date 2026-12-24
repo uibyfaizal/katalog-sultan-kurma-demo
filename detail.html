@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Produk | SULTAN KURMA</title>
+
+    <!-- Google Fonts Poppins dan Cinzel -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&family=Poppins:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="./css/output.css">
+</head>
+
+<body>
+    <!-- Navbar -->
+    <header class="sticky top-0 z-50 bg-white shadow-sm">
+        <nav class="container mx-auto px-4" aria-label="Menu utama">
+            <div class="flex h-20 items-center justify-between">
+
+                <!-- Logo -->
+                <a href="index.html">
+                    <img src="./assets/images/logo-sultan-kurma.png" alt="Sultan Kurma" class="h-14 w-auto">
+                </a>
+
+                <!-- Menu laptop -->
+                <ul class="hidden items-center gap-8 font-medium text-[#0d4d47] lg:flex">
+                    <li><a href="index.html" class="hover:text-[#c9982f]">Beranda</a></li>
+                    <li><a href="index.html#produk-katalog" class="hover:text-[#c9982f]">Produk</a></li>
+                </ul>
+
+                <!-- Tombol menu HP -->
+                <button id="menu-btn" type="button" class="p-2 text-[#0d4d47] lg:hidden"
+                    aria-label="Buka atau tutup menu" aria-expanded="false" aria-controls="menu-hp">
+                    <svg class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        viewBox="0 0 24 24">
+                        <path id="menu-icon" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Menu HP -->
+            <ul id="menu-hp" class="hidden border-t border-gray-100 py-3 font-medium text-[#0d4d47] lg:hidden">
+                <li><a href="index.html" class="block py-3">Beranda</a></li>
+                <li><a href="index.html#produk-katalog" class="block py-3">Produk</a></li>
+            </ul>
+        </nav>
+    </header>
+    <!-- End of Navbar -->
+
+    <!-- Detail Produk Section -->
+    <main class="container mx-auto px-4 pb-10 pt-4 text-white lg:pb-16 lg:pt-8">
+        <a href="index.html#produk-katalog"
+            class="mb-3 inline-flex items-center gap-1.5 text-[15px] font-medium hover:underline lg:mb-5 lg:text-base">
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M15 5l-7 7 7 7" />
+            </svg>
+            Kembali ke katalog
+        </a>
+        <div id="detail-produk"></div>
+    </main>
+    <!-- End of Detail Produk Section -->
+
+    <!-- Footer -->
+    <footer class="border-t-2 border-[#dcab1e] bg-black text-white">
+        <ul
+            class="container mx-auto flex flex-wrap items-center justify-center gap-x-5 px-4 py-2 text-xs sm:gap-x-10 sm:text-sm">
+            <li>
+                <a href="https://www.instagram.com/sultankurma.mks" target="_blank" rel="noopener"
+                    class="flex items-center gap-2 py-2 transition-colors hover:text-[#f0c445]">
+                    <svg class="h-5 w-5 shrink-0 text-[#dcab1e]" fill="none" stroke="currentColor" stroke-width="1.8"
+                        stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+                        <path
+                            d="M4 8a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM9 12a3 3 0 1 0 6 0a3 3 0 0 0-6 0M16.5 7.5v.01" />
+                    </svg>
+                    <span class="sr-only">Instagram:</span>
+                    @sultankurma.mks
+                </a>
+            </li>
+            <li>
+                <a href="https://wa.me/6285601960560" target="_blank" rel="noopener"
+                    class="flex items-center gap-2 py-2 transition-colors hover:text-[#f0c445]">
+                    <svg class="h-5 w-5 shrink-0 text-[#dcab1e]" fill="none" stroke="currentColor" stroke-width="1.8"
+                        stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true">
+                        <path
+                            d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9zM9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1" />
+                    </svg>
+                    <span class="sr-only">WhatsApp:</span>
+                    +6285601960560
+                </a>
+            </li>
+        </ul>
+    </footer>
+    <!-- End of Footer -->
+
+    <!-- Urutan ini jangan ditukar -->
+    <script src="./js/products.js"></script>
+    <script src="./js/card.js"></script>
+    <script src="./js/detail.js"></script>
+
+    <!-- Menu HP -->
+    <script>
+        const btn = document.getElementById("menu-btn");
+        const menu = document.getElementById("menu-hp");
+        const icon = document.getElementById("menu-icon");
+
+        btn.addEventListener("click", () => {
+            const buka = menu.classList.contains("hidden");
+            menu.classList.toggle("hidden", !buka);
+            btn.setAttribute("aria-expanded", buka);
+            icon.setAttribute("d", buka ? "M6 6l12 12M18 6L6 18" : "M4 6h16M4 12h16M4 18h16");
+        });
+    </script>
+</body>
+
+</html>
